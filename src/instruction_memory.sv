@@ -6,12 +6,14 @@ module instruction_memory #(
 	output logic [31:0]	Instr
 );
 
+localparam addr_index = $clog2(DEPTH);
+
 logic [31:0] mem [DEPTH];
 
 initial begin
 	$readmemh("sim/rom.hex", mem);
 end
 
-assign Instr = mem[A];
+assign Instr = mem[A[addr_index + 1 : 2]];
 
 endmodule

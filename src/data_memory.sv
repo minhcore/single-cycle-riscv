@@ -10,13 +10,15 @@ module data_memory #(
 	output logic [31:0]	RD
 );
 
+localparam addr_index = $clog2(DEPTH);
+
 logic [31:0] mem [DEPTH];
 
-assign RD = (rst_n == 1'b0) ? 32'd0 : mem[A];
+assign RD = (rst_n == 1'b0) ? 32'd0 : mem[A[addr_index + 1 : 2]];
 
 always_ff @(posedge clk or negedge rst_n) begin
 	if ((rst_n != 1'b0) && (WE == 1'b1)) begin
-		mem[A] = WD;
+		mem[A[addr_index + 1 : 2]] = WD;
 	end
 end
 
