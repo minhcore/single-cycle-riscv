@@ -17,7 +17,8 @@ assign RD1 = (A1 == 5'd0) ? 32'd0 : mem_reg[A1-5'd1];
 assign RD2 = (A2 == 5'd0) ? 32'd0 : mem_reg[A2-5'd1];
 
 always_ff @(posedge clk or negedge rst_n) begin
-	if ((rst_n != 1'b0) && (WE3 == 1'b1) && (A3 != 5'd0)) begin
+	if (!rst_n) begin end
+	else if ((WE3 == 1'b1) && (A3 != 5'd0)) begin
 		mem_reg[A3-5'd1] <= WD3;
 	end
 end

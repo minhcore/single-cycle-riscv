@@ -1,11 +1,12 @@
 module tb_single_cycle_riscv ();
 	localparam PERIOD = 20;	
 
-	logic clk, rst_n;
+	logic clk, rst_n, dummy_output;
 
 	single_cycle_riscv DUT(
 		.clk(clk),
-		.rst_n(rst_n)
+		.rst_n(rst_n),
+		.dummy_output(dummy_output)
 	);
 
 	always #(PERIOD/2) clk = ~clk;

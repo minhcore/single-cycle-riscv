@@ -4,7 +4,7 @@ source script/setup.csh
 
 set LOGFILE = $BUILD/synthesis.log
 
-yosys -p "read_verilog -sv $SRC/*.sv; synth_gowin -top $TOP -json $BUILD/$TOP.json" >& $LOGFILE
+yosys -q -L $LOGFILE -p "read_verilog -sv $SRC/*.sv; synth_gowin -top $TOP -json $BUILD/$TOP.json"
 
 if ($status != 0) then
     echo "SYN FAIL" | tee -a $LOGFILE
