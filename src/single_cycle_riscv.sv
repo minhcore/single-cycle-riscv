@@ -1,0 +1,89 @@
+module single_cycle_riscv (
+	input logic	clk,
+	input logic	rst_n
+);
+
+logic [31:0] PC_Out, PC_In, PC_Plus_Imm, PC_Plus_4, Instr, WD3, RD1, RD2, Ex_Out, B, ALU_Result, Ram_Output;
+logic WE3, ALU_Control, zero, ALU_Src, WE, Branch, PC_Src, Rd_Src;
+logic [1:0] Imm_Src, ALU_Op;
+
+// =================== Program Counter (PC) ================ //
+assign PC_Plus_Imm = PC_Out + Ex_Out;
+assign PC_Plus_4 = PC_Out + 32'd4;
+assign PC_In = (PC_Src) ? PC_Plus_Imm : PC_Plus_4;
+program_counter #() PC (
+	.clk	(clk),
+	.rst_n	(rst_n),
+	.PC_In  (PC_In),
+	.PC_Out	(PC_Out)	
+);
+
+// =================== Instruction Memory (ROM)  ================ //
+instruction_memory #() ROM (
+	.A	(PC_Out),
+	.Instr	(Instr)
+);
+
+// =================== Register File ================ //
+assign WD3 = (Rd_Src) ? Ram_Output : ALU_Result;
+register_file register(
+	.clk	(clk),
+	.rst_n	(rst_n),
+	.A1	(Instr[19:15]),
+	.A2	(Instr[24:20]),
+	.A3	(Instr[11:7]),
+	.WD3	(WD3),
+	.WE3	(WE3),
+	.RD1	(RD1),
+	.RD2	(RD2)
+);
+
+// =================== Immediate Extend ================ //
+extend imm_ext (
+	.Ex_In	(Instr),
+	.Imm_Src(Imm_Src),
+	.Ex_Out	(Ex_Out)
+);
+
+// =================== ALU ================ //
+assign B = (ALU_Src) ? Ex_Out : RD2;
+alu ALU (
+	.A		(RD1),
+	.B		(B),
+	.ALU_Control	(ALU_Control),
+	.ALU_Result	(ALU_Result),
+	.zero		(zero)
+);
+
+// =================== Data Memory (RAM) ================ //
+data_memory #() RAM (
+	.clk	(clk),
+	.rst_n	(rst_n),
+	.A	(ALU_Result),
+	.WD	(RD2),
+	.WE	(WE),
+	.RD	(Ram_Output)
+);
+
+// =================== Main Decoder ================ //
+assign PC_Src = zero & Branch;
+main_decoder main_decoder (
+	.Op	(Instr[6:0]),
+	.Branch	(Branch),
+	.Imm_Src(Imm_Src),
+	.ALU_Src(ALU_Src),
+	.Rd_Src	(Rd_Src),
+	.WE3	(WE3),
+	.WE	(WE),
+	.ALU_Op	(ALU_Op)
+);
+
+// =================== ALU Decoder ================ //
+alu_decoder alu_decoder (
+	.ALU_Op		(ALU_Op),
+	.funct3		(Instr[14:12]),
+	.funct7		(Instr[31:25]),
+	.ALU_Control	(ALU_Control)
+);
+
+endmodule
