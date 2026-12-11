@@ -27,15 +27,14 @@ localparam logic [2:0] F3_BEQ	= 3'b000;
 // parameter for funct7 of Instructions
 localparam logic [6:0] F7_ADD	= 7'b000_0000;
 localparam logic [6:0] F7_SUB	= 7'b010_0000;
-localparam logic [6:0] F7_X	= 7'b???_????;
 
 always_comb begin
 	casez({ALU_Op, funct3, funct7})
-		{LOAD_STORE_ALU, F3_LW, F7_X}: ALU_Control = ADD;
-		{I_TYPE_ALU, F3_ADDI, F7_X}: ALU_Control = ADD;
+		{LOAD_STORE_ALU, F3_LW, 7'b???_????}: ALU_Control = ADD;
+		{I_TYPE_ALU, F3_ADDI, 7'b???_????}: ALU_Control = ADD;
 		{R_TYPE_ALU, F3_ADD, F7_ADD}: ALU_Control = ADD;
 		{R_TYPE_ALU, F3_SUB, F7_SUB}: ALU_Control = SUB;
-		{B_TYPE_ALU, F3_BEQ, F7_X}: ALU_Control = SUB;
+		{B_TYPE_ALU, F3_BEQ, 7'b???_????}: ALU_Control = SUB;
 		default: ALU_Control = 1'b0;
 	endcase
 end

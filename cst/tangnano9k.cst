@@ -4,6 +4,20 @@ IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 IO_LOC "rst_n" 3;
 IO_PORT "rst_n" IO_TYPE_LVCMOS18 PULL_MODE=UP;
 
-IO_LOC "dummy_output" 10;
-IO_PORT "dummy_output" IO_TYPE_LVCMOS18 PULL_MODE=NONE DRIVE=8;
+IO_LOC "dummy_output[0]" 10;
+IO_PORT "dummy_output[0]" IO_TYPE_LVCMOS18 PULL_MODE=NONE DRIVE=8;
 
+IO_LOC "dummy_output[1]" 11;
+IO_PORT "dummy_output[1]" IO_TYPE_LVCMOS18 PULL_MODE=NONE DRIVE=8;
+
+IO_LOC "dummy_output[2]" 13;
+IO_PORT "dummy_output[2]" IO_TYPE_LVCMOS18 PULL_MODE=NONE DRIVE=8;
+
+IO_LOC "dummy_output[3]" 14;
+IO_PORT "dummy_output[3]" IO_TYPE_LVCMOS18 PULL_MODE=NONE DRIVE=8;
+
+IO_LOC "dummy_output[4]" 15;
+IO_PORT "dummy_output[4]" IO_TYPE_LVCMOS18 PULL_MODE=NONE DRIVE=8;
+
+IO_LOC "dummy_output[5]" 16;
+IO_PORT "dummy_output[5]" IO_TYPE_LVCMOS18 PULL_MODE=NONE DRIVE=8;

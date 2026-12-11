@@ -18,6 +18,15 @@ Waveform of the test program `sim/test.s`:
 
 ![Waveform](docs/waveform.png)
 
+## Synthesis & PnR result (Tang Nano 9K, GW1NR-LV9QN88PC6/I5)
+
+- Fmax (post-route): **27.99 MHz**
+- LUT4: 1974 / 8640
+- MUX2_LUT5/6/7/8: 634 / 236 / 106 / 41
+- ALU: 118
+- DFF: 800 / 6480
+- IOB: 8 / 71
+
 ## Folder structure
 
 - `src/`    – CPU source code (SystemVerilog)

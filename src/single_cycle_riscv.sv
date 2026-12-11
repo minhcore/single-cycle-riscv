@@ -2,7 +2,7 @@ module single_cycle_riscv (
 	input logic	clk,
 	input logic	rst_n,
 
-	output logic 	dummy_output // pnr
+	output logic [5:0] dummy_output // pnr
 );
 
 logic [31:0] PC_Out, PC_In, PC_Plus_Imm, PC_Plus_4, Instr, WD3, RD1, RD2, Ex_Out, B, ALU_Result, Ram_Output;
@@ -11,7 +11,7 @@ logic [1:0] ALU_Op, Rd_Src;
 logic [2:0] Imm_Src;
 
 // dummy assign
-assign dummy_output = PC_Out[2];
+assign dummy_output = {^PC_Out, ^Instr, ^ALU_Result, ^RD1, ^RD2, ^Ram_Output};
 
 // =================== Program Counter (PC) ================ //
 assign PC_Plus_Imm = PC_Out + Ex_Out;
