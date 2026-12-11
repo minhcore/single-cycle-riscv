@@ -3,7 +3,7 @@ module main_decoder (
 
 	output logic 		Jump,
 	output logic		Branch,
-	output logic [1:0]	Imm_Src,
+	output logic [2:0]	Imm_Src,
 	output logic 		ALU_Src,
 	output logic [1:0]	Rd_Src,
 	output logic 		WE3,
