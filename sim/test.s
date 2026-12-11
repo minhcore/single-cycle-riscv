@@ -17,4 +17,7 @@ skip:
 	sw x2, 0(x0)		# mem[0] = 76
 	sw x3, 4(x0)		# mem[4] = 86
 	lw x7, 0(x0)		# x7 = mem[0]
-	lw x8, 4(x0)		# x8 = mem[4]				
+	lw x8, 4(x0)		# x8 = mem[4]
+
+loop:
+	jal x0, loop				

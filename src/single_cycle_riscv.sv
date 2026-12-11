@@ -6,8 +6,9 @@ module single_cycle_riscv (
 );
 
 logic [31:0] PC_Out, PC_In, PC_Plus_Imm, PC_Plus_4, Instr, WD3, RD1, RD2, Ex_Out, B, ALU_Result, Ram_Output;
-logic WE3, ALU_Control, zero, ALU_Src, WE, Branch, PC_Src, Rd_Src;
-logic [1:0] Imm_Src, ALU_Op;
+logic WE3, ALU_Control, zero, ALU_Src, WE, Branch, Jump, PC_Src;
+logic [1:0] ALU_Op, Rd_Src;
+logic [2:0] Imm_Src;
 
 // dummy assign
 assign dummy_output = PC_Out[2];
@@ -30,7 +31,7 @@ instruction_memory #() ROM (
 );
 
 // =================== Register File ================ //
-assign WD3 = (Rd_Src) ? Ram_Output : ALU_Result;
+assign WD3 = (Rd_Src == 2'b00) ? ALU_Result : (Rd_Src == 2'b01) ? Ram_Output : PC_Plus_4;
 register_file register(
 	.clk	(clk),
 	.rst_n	(rst_n),
@@ -71,9 +72,10 @@ data_memory #() RAM (
 );
 
 // =================== Main Decoder ================ //
-assign PC_Src = zero & Branch;
+assign PC_Src = (zero & Branch) | Jump;
 main_decoder main_decoder (
 	.Op	(Instr[6:0]),
+	.Jump	(Jump),
 	.Branch	(Branch),
 	.Imm_Src(Imm_Src),
 	.ALU_Src(ALU_Src),

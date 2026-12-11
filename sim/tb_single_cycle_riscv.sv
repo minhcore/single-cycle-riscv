@@ -18,7 +18,7 @@ module tb_single_cycle_riscv ();
 		repeat (3) @(posedge clk);
 		#3 rst_n = 1;
 		
-		#(12 * PERIOD);
+		#(30 * PERIOD);
 
 		$finish;
 	end
