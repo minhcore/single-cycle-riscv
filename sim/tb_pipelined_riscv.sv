@@ -1,9 +1,10 @@
-module tb_single_cycle_riscv ();
+module tb_pipelined_riscv ();
 	localparam PERIOD = 20;	
 
-	logic clk, rst_n, dummy_output;
+	logic clk, rst_n; 
+	logic [5:0] dummy_output;
 
-	single_cycle_riscv DUT(
+	pipelined_riscv DUT(
 		.clk(clk),
 		.rst_n(rst_n),
 		.dummy_output(dummy_output)
@@ -25,6 +26,6 @@ module tb_single_cycle_riscv ();
 
 	initial begin
 		$dumpfile("build/wave.vcd");
-		$dumpvars(0, tb_single_cycle_riscv);	
+		$dumpvars(0, tb_pipelined_riscv);	
 	end
 endmodule

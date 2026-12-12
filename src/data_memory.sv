@@ -14,12 +14,13 @@ localparam addr_index = $clog2(DEPTH);
 
 logic [31:0] mem [DEPTH];
 
-assign RD = (rst_n == 1'b0) ? 32'd0 : mem[A[addr_index + 1 : 2]];
-
 always_ff @(posedge clk or negedge rst_n) begin
-	if (!rst_n) begin end
-	else if (WE) begin
-		mem[A[addr_index + 1 : 2]] = WD;
+	if (!rst_n) begin
+		RD <= 32'd0;       	
+	end else if (WE) begin
+		mem[A[addr_index + 1 : 2]] <= WD;
+	end else begin
+		RD <= mem[A[addr_index + 1 : 2]];
 	end
 end
 

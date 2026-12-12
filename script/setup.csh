@@ -15,7 +15,7 @@ setenv FAMILY   GW1N-9C
 setenv DEVICE   GW1NR-LV9QN88PC6/I5
 setenv CST_FILE $CST_DIR/tangnano9k.cst
 
-setenv TOP      single_cycle_riscv
+setenv TOP      pipelined_riscv
 setenv TB_TOP   tb_$TOP
 
 mkdir -p $BUILD
