@@ -13,8 +13,10 @@ module register_file (
 
 logic [31:0] mem_reg [31];
 
-assign RD1 = (A1 == 5'd0) ? 32'd0 : mem_reg[A1-5'd1];
-assign RD2 = (A2 == 5'd0) ? 32'd0 : mem_reg[A2-5'd1];
+assign RD1 = 	(A1 == 5'd0) ? 32'd0 :
+		(WE3 && (A1 == A3)) ? WD3 : mem_reg[A1-5'd1];
+assign RD2 = 	(A2 == 5'd0) ? 32'd0 :
+		(WE3 && (A2 == A3)) ? WD3 : mem_reg[A2-5'd1];
 
 always_ff @(posedge clk or negedge rst_n) begin
 	if (!rst_n) begin end
